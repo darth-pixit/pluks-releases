@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Copy Without Ctrl+C or Cmd+C (Select-to-Copy) — Pluks</title>
+  <meta name="description" content="Copy text automatically when you highlight it—no Ctrl+C or Cmd+C needed. Works across Mac and Windows apps with 100% local clipboard history.">
+  <link rel="canonical" href="https://pluks.app/articles/select-to-copy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pluks">
+  <meta property="og:title" content="How to Copy Without Ctrl+C or Cmd+C (Select-to-Copy) — Pluks">
+  <meta property="og:description" content="Copy text automatically when you highlight it—no Ctrl+C or Cmd+C needed. Works across Mac and Windows apps with 100% local clipboard history.">
+  <meta property="og:url" content="https://pluks.app/articles/select-to-copy.html">
+  <meta property="og:image" content="https://pluks.app/og-card.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to Copy Without Ctrl+C or Cmd+C — Pluks Select-to-Copy Guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Copy Without Ctrl+C or Cmd+C (Select-to-Copy) — Pluks">
+  <meta name="twitter:description" content="Copy text automatically when you highlight it—no Ctrl+C or Cmd+C needed. Works across Mac and Windows apps with 100% local clipboard history.">
+  <meta name="twitter:image" content="https://pluks.app/og-card.png?v=3">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to copy text without pressing Ctrl+C or Cmd+C","description":"Copy text automatically when you highlight it—no Ctrl+C or Cmd+C needed. Works across Mac and Windows apps with 100% local clipboard history.","image":"https://pluks.app/og-card.png?v=3","datePublished":"2026-09-19","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Pluks","url":"https://pluks.app/"},"publisher":{"@type":"Organization","name":"Pluks","url":"https://pluks.app/","logo":{"@type":"ImageObject","url":"https://pluks.app/og-card.png?v=3"}},"mainEntityOfPage":"https://pluks.app/articles/select-to-copy.html"}</script>
+</head>
+<body>
+  <nav class="nav article-nav"><a class="nav-brand" href="../" aria-label="Pluks home">pluks</a><a class="nav-ext" href="./">Articles</a><a class="nav-ext nav-pro" href="../pro/">Pro</a><a class="nav-cta" href="https://github.com/darth-pixit/pluks-releases/releases/latest">Download free</a></nav>
+  <main class="article-page">
+    <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="./">Articles</a>
+      <span aria-hidden="true">›</span>
+      <span>Copy Without Ctrl+C (Select-to-Copy)</span>
+    </nav>
+    <header>
+      <p class="article-kicker">GUIDE · 4 MIN READ</p>
+      <h1>How to copy text without pressing Ctrl+C or Cmd+C</h1>
+      <p class="article-dek">On Linux X11 and macOS Terminal, highlighting text copies it automatically. Here is how to get system-wide select-to-copy across every app on Mac and Windows.</p>
+      <p class="article-meta">By Pluks · Updated November 30, 2026</p>
+    </header>
+    <article class="article-body">
+      <div class="article-tldr">
+        <strong>Quick answer:</strong> To copy without <kbd>Ctrl</kbd>+<kbd>C</kbd> or <kbd>⌘</kbd>+<kbd>C</kbd>, use <strong>select-to-copy</strong>. Highlighting text with a mouse drag or double-click copies it to your clipboard immediately—no keyboard shortcut or right-click menu required. <a href="../">Pluks</a> brings this Linux-style workflow to macOS 11+ and Windows 10/11 for free.
+      </div>
+
+      <h2>Why copy-on-select feels so much faster</h2>
+      <p>Copying is tiny, but it happens hundreds of times a day: an address into a calendar invite, an error message into a support ticket, a quote into a draft, or a command into a terminal. In each case, selecting the text is already a deliberate action. Making the selection itself the copy gesture removes an extra keystroke every single time.</p>
+      <ul>
+        <li><strong>Standard workflow:</strong> select text → press <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>⌘</kbd>+<kbd>C</kbd> → switch apps → paste.</li>
+        <li><strong>With select-to-copy:</strong> select text → switch apps → paste.</li>
+      </ul>
+
+      <h2>Built-in options vs. system-wide select-to-copy</h2>
+      <p>A few apps support copy-on-select natively—for example, <strong>iTerm2</strong>, <strong>Windows Terminal</strong>, and <strong>PuTTY</strong> have a "Copy on select" setting, and Linux X11 has primary selection. Outside those terminals, browsers, Slack, VS Code, PDF readers, and Notes still require <kbd>⌘</kbd>+<kbd>C</kbd> or <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
+      <p><a href="../">Pluks</a> bridges that gap system-wide. It is a native Rust desktop utility (under 10 MB) that watches for completed mouse selections—drags and double-clicks—and copies the highlighted text to your system clipboard automatically in any app.</p>
+
+      <h2>What about accidental selections and passwords?</h2>
+      <p>A good copy-on-select tool stays predictable and out of your way:</p>
+      <ul>
+        <li><strong>Skips password fields:</strong> On macOS, Pluks checks Accessibility focus before copying and never triggers inside secure text fields. On both Mac and Windows, it respects password-manager concealed-clipboard flags.</li>
+        <li><strong>Never loses an older clip:</strong> Because selecting new text updates your clipboard, Pluks pairs select-to-copy with a <a href="clipboard-history.html">200-clip local clipboard history</a> (<kbd>⌘⇧V</kbd> / <kbd>Ctrl+Shift+V</kbd>) so you can always pull back an earlier item.</li>
+        <li><strong>Easy to pause:</strong> Toggle select-to-copy on or off anytime from your menu bar or system tray.</li>
+      </ul>
+
+      <h2>Other ways to copy without Ctrl+C</h2>
+      <p>If your <kbd>Ctrl</kbd> or <kbd>⌘</kbd> key is broken or you only need a one-off workaround without installing anything:</p>
+      <ul>
+        <li><strong>Right-click → Copy:</strong> Works in almost every desktop app and browser.</li>
+        <li><strong>Windows legacy shortcut:</strong> <kbd>Ctrl</kbd>+<kbd>Insert</kbd> copies and <kbd>Shift</kbd>+<kbd>Insert</kbd> pastes.</li>
+        <li><strong>Drag and drop:</strong> In many text editors and browsers, you can highlight text and drag it directly into another window.</li>
+      </ul>
+
+      <aside class="article-cta"><h2>Try select-to-copy right now</h2><p>Pluks is free, under 10 MB, and 100% local on macOS and Windows. Select text—it is already copied.</p><a class="btn-primary" href="https://github.com/darth-pixit/pluks-releases/releases/latest">Download Pluks free</a></aside>
+
+      <section class="article-related" aria-label="Related guides">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="copy-text-on-mac.html">How to Copy Text on Mac (With or Without ⌘C) →</a></li>
+          <li><a href="copy-text-on-windows.html">How to Copy Text on Windows (With or Without Ctrl+C) →</a></li>
+          <li><a href="clipboard-history.html">How to Check Copy &amp; Paste History on Mac &amp; Windows →</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><span class="footer-brand">pluks</span><span class="footer-copy">© 2026 Parth Dixit · Made with ✦ and Rust</span><a class="footer-link" href="./">More articles</a><a class="footer-link" href="../pro/">Pro</a><a class="footer-link" href="../privacy.html">Privacy</a></footer>
+<script src="../analytics.js"></script></body>
+</html>

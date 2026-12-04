@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pluks Pro — Unlimited History, Saved Clips &amp; Draft Recovery</title>
+  <meta name="description" content="Unlock unlimited local clipboard history, permanent Saved clips, and Draft Recovery on macOS &amp; Windows. 100% local, one-time $9 purchase.">
+  <link rel="canonical" href="https://pluks.app/pro/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pluks">
+  <meta property="og:title" content="Pluks Pro — Unlimited History, Saved Clips &amp; Draft Recovery">
+  <meta property="og:description" content="Unlimited clipboard history, permanent Saved clips, and Draft Recovery on macOS &amp; Windows. 100% local. One-time purchase.">
+  <meta property="og:url" content="https://pluks.app/pro/">
+  <meta property="og:image" content="https://pluks.app/og-card.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pluks Pro — Unlimited local clipboard history, Saved clips, and Draft Recovery for macOS and Windows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pluks Pro — Unlimited History, Saved Clips &amp; Draft Recovery">
+  <meta name="twitter:description" content="Unlimited clipboard history, permanent Saved clips, and Draft Recovery on macOS &amp; Windows. 100% local. One-time purchase.">
+  <meta name="twitter:image" content="https://pluks.app/og-card.png?v=3">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pluks Pro",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 11+, Windows 10, Windows 11",
+        "description": "Unlimited local clipboard history, permanent Saved clips tab, and local Draft Recovery across macOS and Windows.",
+        "url": "https://pluks.app/pro/",
+        "image": "https://pluks.app/og-card.png?v=3",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://pluks.app/pro/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Pluks record my keystrokes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The keyboard listener only learns that a key was pressed and which kind (typing, delete, enter). After you pause, Pluks reads the text box once through your OS accessibility API and saves it locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Pluks Pro work on Windows and Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — Cross-Device E2EE Sync, Unlimited History, Saved Clips, and Draft Recovery work across macOS and Windows 10/11, and Cross-Device Sync pairs seamlessly with the Android companion APK under the same personal license."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does my one-time purchase cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your one-time purchase covers Pluks Pro v1 features (Cross-Device E2EE Sync, Unlimited History, Saved Clips, Draft Recovery, and updates to them) with no subscription."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css"/>
+  <style>
+    .pro-wrap { max-width: 880px; margin: 0 auto; padding: 72px 24px 96px; }
+    .pro-kicker { color: var(--accent-3); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .pro-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.08; margin: 10px 0 16px; letter-spacing: -0.02em; }
+    .pro-title em { font-style: normal; color: var(--accent); }
+    .pro-lede { color: rgba(255,255,255,.7); font-size: 1.1rem; line-height: 1.6; max-width: 640px; }
+    .pro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 44px 0; }
+    .pro-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 16px; }
+    .pro-tile h3 { font-size: 15px; margin: 8px 0 6px; }
+    .pro-tile p { color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.55; }
+    .pro-tile .ico { font-size: 20px; color: var(--accent); }
+    .pro-steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 10px; margin: 18px 0 44px; }
+    .pro-steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.75); line-height: 1.55; }
+    .pro-steps li::before { content: counter(s); flex: 0 0 26px; height: 26px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+    .pro-h2 { font-size: 1.35rem; font-weight: 700; margin: 8px 0 6px; }
+    .pro-privacy { background: rgba(252,76,2,.07); border: 1px solid rgba(252,76,2,.25); border-radius: 14px; padding: 20px 22px; margin: 0 0 44px; }
+    .pro-privacy ul { padding-left: 18px; margin-top: 8px; }
+    .pro-privacy li { color: rgba(255,255,255,.72); line-height: 1.7; font-size: 14.5px; }
+    .buy-card { background: var(--surface); border: 1px solid rgba(252,76,2,.35); border-radius: 18px; padding: 26px; max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .buy-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .buy-amount { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    .buy-once { color: var(--muted); font-size: 14px; }
+    .cur-toggle { display: inline-flex; background: rgba(255,255,255,.06); border-radius: 9px; padding: 3px; margin-left: auto; }
+    .cur-toggle button { background: none; border: 0; color: var(--muted); font: 600 12px/1 Inter, sans-serif; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+    .cur-toggle button[aria-pressed="true"] { background: rgba(255,255,255,.12); color: #fff; }
+    .buy-list { list-style: none; padding: 0; margin: 14px 0 18px; display: grid; gap: 6px; }
+    .buy-list li { color: rgba(255,255,255,.75); font-size: 14px; }
+    .buy-list li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
+    .buy-form { display: grid; gap: 10px; }
+    .buy-form label { font-size: 13px; color: rgba(255,255,255,.7); }
+    .buy-input { width: 100%; background: rgba(0,0,0,.35); border: 1px solid var(--border); border-radius: 10px; color: #fff; font: 400 15px Inter, sans-serif; padding: 12px 14px; outline: none; }
+    .buy-input:focus { border-color: var(--accent); }
+    .buy-btn { border: 0; cursor: pointer; justify-content: center; font-family: inherit; }
+    .buy-btn[disabled] { opacity: .6; cursor: default; transform: none; }
+    .buy-fine { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin-top: 10px; }
+    .buy-fine a { color: var(--accent-3); }
+    .buy-error { color: #FCA5A5; font-size: 13.5px; }
+    .buy-success h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .buy-success p { color: rgba(255,255,255,.72); line-height: 1.6; font-size: 14.5px; }
+    .license-box { margin: 14px 0; padding: 12px 14px; background: rgba(0,0,0,.35); border: 1px solid var(--border); border-radius: 10px; font: 12.5px/1.5 ui-monospace, Menlo, monospace; word-break: break-all; color: #fff; }
+    .copy-btn { background: rgba(255,255,255,.08); color: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+    .resend { margin-top: 28px; color: rgba(255,255,255,.65); font-size: 14px; }
+    .resend form { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .resend .buy-input { flex: 1; min-width: 200px; padding: 10px 12px; font-size: 14px; }
+    .pro-faq details { border-top: 1px solid var(--border); padding: 14px 0; }
+    .pro-faq summary { cursor: pointer; font-weight: 600; }
+    .pro-faq p { color: rgba(255,255,255,.66); line-height: 1.65; margin-top: 8px; font-size: 14.5px; }
+    .pro-section { margin: 56px 0 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-brand" href="/" style="text-decoration:none;">pluks</a>
+  <a class="nav-cta" href="/">Get Pluks free</a>
+</nav>
+
+<main class="pro-wrap">
+  <p class="pro-kicker">Pluks Pro · macOS, Windows &amp; Android</p>
+  <h1 class="pro-title">Never lose what you <em>copy or type</em>.</h1>
+  <p class="pro-lede">
+    <strong>Pluks Pro</strong> turns Pluks into your permanent clipboard across every device:
+    end-to-end encrypted <strong>Cross-Device Sync</strong> (text, images, screenshots &amp; Saved clips),
+    unlimited clipboard history, a dedicated <strong>Saved</strong> tab, and
+    <strong>Draft Recovery</strong> across macOS &amp; Windows.
+  </p>
+
+  <div class="pro-grid" aria-label="What Pluks Pro includes">
+    <div class="pro-tile"><div class="ico" aria-hidden="true">⇄</div><h3>Cross-Device E2EE Sync</h3><p>Copy text, screenshots, images, or Saved clips on Mac, Windows, or Android and paste immediately anywhere — over direct LAN or our zero-knowledge XChaCha20 relay.</p></div>
+    <div class="pro-tile"><div class="ico" aria-hidden="true">∞</div><h3>Unlimited history</h3><p>Lift the 50-clip free cap and keep every text snippet, link, screenshot, and recording searchable on your device.</p></div>
+    <div class="pro-tile"><div class="ico" aria-hidden="true">★</div><h3>Saved clips tab</h3><p>Save any clip with one click. Saved clips stay in your <strong>Saved</strong> tab across paired devices and never get dropped by history trims or Clear all.</p></div>
+    <div class="pro-tile"><div class="ico" aria-hidden="true">⌫</div><h3>Draft Recovery (Mac &amp; Win)</h3><p>Accidental select-all, closed window, or chat box that ate your prompt — recover earlier versions right from the <strong>Drafts</strong> tab.</p></div>
+  </div>
+
+  <h2 class="pro-h2">How it works</h2>
+  <ol class="pro-steps">
+    <li>Install Pluks — every user gets a 14-day free trial of all Pro features, no card required.</li>
+    <li>Open the <strong>Sync</strong> tab to pair your Android phone or second computer in 5 seconds via QR code or a 6-word SPAKE2 code.</li>
+    <li>Save reusable snippets into <strong>Saved</strong>, click <strong>Send</strong> on any clip to beam it over, or turn on <strong>Draft Recovery</strong> in the Drafts tab.</li>
+    <li>Press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd> (or <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>V</kbd> on Windows) to jump between <strong>Clips</strong>, <strong>Saved</strong>, <strong>Drafts</strong>, and <strong>Sync</strong>.</li>
+  </ol>
+
+  <div class="pro-privacy">
+    <h2 class="pro-h2">Private by design</h2>
+    <ul>
+      <li><strong>No keystroke logging.</strong> Draft Recovery notices <em>that</em> you're typing, never which keys.</li>
+      <li><strong>End-to-end encrypted sync, off by default.</strong> Sync uses XChaCha20-Poly1305 with keys that never leave your paired devices; turn it off and zero bytes leave your machine.</li>
+      <li><strong>Skips what it should:</strong> password fields, password managers, terminals, code editors, and any app you block — passwords never sync.</li>
+      <li><strong>Forgets drafts on schedule:</strong> drafts delete themselves after 30 days (or 1 or 7 — your call); Saved clips stay until you remove them.</li>
+    </ul>
+    <p class="buy-fine" style="margin-top:6px">Full details in the <a href="../privacy.html">privacy policy</a>.</p>
+  </div>
+
+  <section class="buy-card" id="buy" aria-labelledby="buy-title">
+    <div id="buy-form-wrap">
+      <div class="buy-price">
+        <span class="buy-amount" id="buy-amount" aria-live="polite">$9</span>
+        <span class="buy-once">once · Pluks Pro v1, no subscription</span>
+        <div class="cur-toggle" role="group" aria-label="Currency">
+          <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+          <button type="button" data-cur="INR" aria-pressed="false">INR</button>
+        </div>
+      </div>
+      <h2 class="pro-h2" id="buy-title" style="margin-top:6px">Pluks Pro — one-time unlock</h2>
+      <ul class="buy-list">
+        <li>Cross-Device E2EE Sync (Mac, Windows &amp; Android APK)</li>
+        <li>Unlimited history, synced Saved clips &amp; Draft Recovery</li>
+        <li>Works across all your personal devices — unlocks automatically</li>
+        <li>Pluks core stays free forever</li>
+      </ul>
+      <form class="buy-form" id="buy-form" novalidate>
+        <label for="buy-email">Email for your license key</label>
+        <input class="buy-input" id="buy-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn-primary buy-btn" id="buy-btn" type="submit">Buy Pluks Pro</button>
+        <p class="buy-error" id="buy-error" role="alert" hidden></p>
+      </form>
+      <p class="buy-fine" id="buy-from-app" hidden>You started from the Pluks app — it will switch to Pro by itself once you've paid.</p>
+      <p class="buy-fine">
+        One-time purchase for Pluks Pro v1 features (including Cross-Device E2EE Sync, Unlimited History, Saved Clips, and Draft Recovery).
+        Secure checkout by Razorpay (cards, UPI, net banking, wallets). Unlocks automatically in Pluks and arrives by email instantly.
+        14-day no-questions refund — see <a href="../refund.html">refunds</a> and <a href="../terms.html">terms</a>.
+      </p>
+    </div>
+
+    <div class="buy-success" id="buy-confirming" hidden role="status" aria-live="polite">
+      <h3>Confirming your payment…</h3>
+      <p id="confirming-msg">Checking with Razorpay — Pluks will unlock automatically in a moment.</p>
+    </div>
+
+    <div class="buy-success" id="buy-success" hidden>
+      <h3>✦ You're Pro. Thank you!</h3>
+      <p id="success-app" hidden>Pluks has picked up your license — head back to the app, Pro is unlocked.</p>
+      <p>Your license key (also sent to <strong id="success-email"></strong>):</p>
+      <div class="license-box" id="license-box"></div>
+      <button type="button" class="copy-btn" id="copy-btn">Copy key</button>
+      <p class="buy-fine">To use it on another machine: Pluks → Preferences → Pluks Pro License → paste → Activate.</p>
+    </div>
+  </section>
+
+  <div class="resend" id="resend">
+    Already bought? Lost the key?
+    <form id="resend-form" novalidate>
+      <input class="buy-input" id="resend-email" type="email" autocomplete="email" placeholder="Email you bought with" aria-label="Email you bought with">
+      <button class="copy-btn" type="submit">Resend my key</button>
+    </form>
+    <p class="buy-fine" id="resend-done" role="status" hidden>If that address bought Pluks Pro, the key is on its way.</p>
+  </div>
+
+  <section class="pro-section pro-faq" aria-label="Questions">
+    <h2 class="pro-h2">Questions</h2>
+    <details><summary>Does Pluks record my keystrokes?</summary>
+      <p>No. The keyboard listener Pluks already uses for select-to-copy only learns that <em>a</em> key was pressed and which kind (typing, delete, enter). After you pause, Pluks reads the text box once through your OS accessibility API (macOS Accessibility or Windows UI Automation) and saves it locally.</p></details>
+    <details><summary>Which apps does Draft Recovery work in?</summary>
+      <p>Anything with a standard text field or editor on macOS or Windows: Safari, Chrome, Arc, Edge, Brave, and Firefox (including ChatGPT, Claude, and Gmail), Slack, Discord, Notion, Notes, Notepad, Mail, Messages, and more. Rich text comes back as plain text. Google Docs is not covered — it draws on a canvas and autosaves anyway.</p></details>
+    <details><summary>Does Pluks Pro work on Windows and Android?</summary>
+      <p>Yes — Cross-Device E2EE Sync, Unlimited History, Saved Clips, and Draft Recovery work across macOS and Windows 10/11, and Cross-Device Sync pairs seamlessly with the Android companion APK under the same personal license.</p></details>
+    <details><summary>What happens after the 14-day trial?</summary>
+      <p>History returns to the free 50-clip window, Cross-Device Sync pauses, new clips can't be added to Saved, and new drafts stop being saved. Everything already in Saved or Drafts stays readable and pasteable — we never hold your text hostage.</p></details>
+    <details><summary>What does my one-time purchase cover?</summary>
+      <p>Your one-time purchase covers Pluks Pro v1 features (Cross-Device E2EE Sync, Unlimited History, Saved Clips, Draft Recovery, and updates to them) with no subscription.</p></details>
+    <details><summary>Can I get a refund?</summary>
+      <p>Yes — within 14 days, no questions. Reply to your license email. See <a href="../refund.html" style="color:var(--accent-3)">refunds</a>.</p></details>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">pluks</span>
+  <span class="footer-copy">© 2026 Parth Dixit · Made with ✦ and Rust</span>
+  <a class="footer-link" href="../articles/">Articles</a>
+  <a class="footer-link" href="../privacy.html">Privacy</a>
+  <a class="footer-link" href="../terms.html">Terms</a>
+  <a class="footer-link" href="../refund.html">Refunds</a>
+  <a class="footer-link" href="mailto:parth.dixit@alumni.iitd.ac.in">Contact</a>
+</footer>
+<script src="pro.js"></script>
+</body>
+</html>

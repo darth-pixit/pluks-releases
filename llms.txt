@@ -1,0 +1,21 @@
+# Pluks
+
+> Select-to-copy utility and local-first clipboard history manager for macOS and Windows.
+
+Pluks automatically copies text the moment you select it—no Cmd+C or Ctrl+C required—and keeps a searchable local clipboard history (200 clips free forever; unlimited history, permanent Saved clips, and Draft Recovery in Pluks Pro for a one-time $9 purchase). Built in Rust with Tauri, under 10 MB, 100% local-first with automatic password-field skipping.
+
+## Core Pages
+- [Home](https://pluks.app/): Product overview, interactive demo, comparison table, and macOS/Windows downloads.
+- [Pluks Pro](https://pluks.app/pro/): One-time $9 license for unlimited clipboard history, Saved clips, and Draft Recovery.
+- [Articles](https://pluks.app/articles/): Guides on select-to-copy, copy & paste history, privacy, and clipboard managers.
+- [Privacy Policy](https://pluks.app/privacy.html): Local-first data model and opt-out anonymous telemetry details.
+
+## Guides
+- [How to Check Copy & Paste History on Mac & Windows](https://pluks.app/articles/clipboard-history.html)
+- [Best Free Clipboard Manager for Mac & Windows (2026)](https://pluks.app/articles/clipboard-manager-for-mac-and-windows.html)
+- [How to Copy Without Ctrl+C or Cmd+C (Select-to-Copy)](https://pluks.app/articles/select-to-copy.html)
+- [How to Copy Text on Mac (With or Without ⌘C)](https://pluks.app/articles/copy-text-on-mac.html)
+- [How to Copy Text on Windows (With or Without Ctrl+C)](https://pluks.app/articles/copy-text-on-windows.html)
+- [Clipboard History Privacy: What to Check First](https://pluks.app/articles/clipboard-history-privacy.html)
+- [How to Use Pluks: Setup, Permissions & First Copy](https://pluks.app/articles/how-to-use-pluks.html)
+- [Move Screenshots and Recordings Between Apps](https://pluks.app/articles/screenshots-and-recordings.html)
