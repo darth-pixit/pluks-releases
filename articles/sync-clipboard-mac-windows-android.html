@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sync Clipboard Between Mac, Windows &amp; Android — Pluks</title>
+  <meta name="description" content="Sync copied text, links, screenshots, and Saved clips between Mac, Windows, and Android with end-to-end encryption (XChaCha20) and zero account required.">
+  <link rel="canonical" href="https://pluks.app/articles/sync-clipboard-mac-windows-android.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pluks">
+  <meta property="og:title" content="Sync Clipboard Between Mac, Windows &amp; Android — Pluks">
+  <meta property="og:description" content="Copy on Mac, Windows, or Android and paste immediately on another device over direct LAN or a zero-knowledge XChaCha20 relay—no account required.">
+  <meta property="og:url" content="https://pluks.app/articles/sync-clipboard-mac-windows-android.html">
+  <meta property="og:image" content="https://pluks.app/og-card.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sync Clipboard Between Mac, Windows and Android — Pluks Guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sync Clipboard Between Mac, Windows &amp; Android — Pluks">
+  <meta name="twitter:description" content="Copy on Mac, Windows, or Android and paste immediately on another device over direct LAN or a zero-knowledge XChaCha20 relay—no account required.">
+  <meta name="twitter:image" content="https://pluks.app/og-card.png?v=3">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to sync clipboard between Mac, Windows, and Android (end-to-end encrypted)","description":"Sync copied text, links, screenshots, and Saved clips between Mac, Windows, and Android with end-to-end encryption (XChaCha20) and zero account required.","image":"https://pluks.app/og-card.png?v=3","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Pluks","url":"https://pluks.app/"},"publisher":{"@type":"Organization","name":"Pluks","url":"https://pluks.app/","logo":{"@type":"ImageObject","url":"https://pluks.app/og-card.png?v=3"}},"mainEntityOfPage":"https://pluks.app/articles/sync-clipboard-mac-windows-android.html"}</script>
+</head>
+<body>
+  <nav class="nav article-nav"><a class="nav-brand" href="../" aria-label="Pluks home">pluks</a><a class="nav-ext" href="./">Articles</a><a class="nav-ext nav-pro" href="../pro/">Pro</a><a class="nav-cta" href="https://github.com/darth-pixit/pluks-releases/releases/latest">Download free</a></nav>
+  <main class="article-page">
+    <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="./">Articles</a>
+      <span aria-hidden="true">›</span>
+      <span>Cross-Device Clipboard Sync</span>
+    </nav>
+    <header>
+      <p class="article-kicker">SYNC GUIDE · 4 MIN READ</p>
+      <h1>How to sync your clipboard between Mac, Windows, and Android</h1>
+      <p class="article-dek">Apple Universal Clipboard only works between Apple devices, and Phone Link skips macOS. Here is how to copy and paste across Mac, Windows, and Android with end-to-end encryption and no account.</p>
+      <p class="article-meta">By Pluks · Published December 6, 2026</p>
+    </header>
+    <article class="article-body">
+      <div class="article-tldr">
+        <strong>Quick answer:</strong> To sync your clipboard across Mac, Windows, and Android without an account or plaintext cloud storage, install <a href="../">Pluks</a> on your desktop and the <a href="../#cross-device">Pluks Android APK</a> on your phone, open the <strong>Sync</strong> tab, and pair in 5 seconds with a QR code or 6-word SPAKE2 code. Every user gets a 14-day free trial of Cross-Device Sync (<a href="../pro/">Pluks Pro</a>, $9 one-time).
+      </div>
+
+      <h2>Why built-in clipboard sync breaks across ecosystems</h2>
+      <div class="article-table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Mac ↔ Windows</th>
+              <th>Mac ↔ Android</th>
+              <th>Windows ↔ Android</th>
+              <th>Account Required</th>
+              <th>End-to-End Encrypted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pluks Pro ($9 once)</strong></td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>No (QR / 6-word pair)</td>
+              <td>Yes (XChaCha20-Poly1305)</td>
+            </tr>
+            <tr>
+              <td><strong>Apple Universal Clipboard</strong></td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+              <td>Apple ID + iCloud</td>
+              <td>Apple ecosystem only</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft Phone Link / Win+V</strong></td>
+              <td>No</td>
+              <td>No</td>
+              <td>Select Android phones</td>
+              <td>Microsoft account</td>
+              <td>Cloud-synced</td>
+            </tr>
+            <tr>
+              <td><strong>KDE Connect</strong></td>
+              <td>Partial (LAN only)</td>
+              <td>LAN only</td>
+              <td>LAN only</td>
+              <td>No</td>
+              <td>TLS on same Wi-Fi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Set up cross-device clipboard sync in 3 steps</h2>
+      <ol>
+        <li><strong>Install Pluks Desktop</strong> on your Mac or Windows 10/11 PC (under 10 MB, 14-day free Pro trial included with no card required).</li>
+        <li><strong>Install the <a href="../#cross-device">Pluks Android companion APK</a></strong> (Android 8.0+, SHA-256 verified auto-updates) or install Pluks Desktop on a second computer.</li>
+        <li><strong>Pair in the Sync tab:</strong> Press <kbd>⌘⇧V</kbd> / <kbd>Ctrl+Shift+V</kbd>, open <strong>Sync</strong>, and scan the QR code (or type the 6-word SPAKE2 pairing code).</li>
+      </ol>
+      <p>Once paired, clips travel over direct local Wi-Fi (LAN) when devices are on the same network, and seamlessly fall back to a zero-knowledge encrypted relay when you're on mobile data or different networks.</p>
+
+      <h2>What syncs—and what stays strictly private</h2>
+      <ul>
+        <li><strong>Syncs:</strong> Text snippets, links, images, screenshots, and your permanent <strong>Saved</strong> clips tab (or hit <strong>Send</strong> on any individual clip to beam it over).</li>
+        <li><strong>Never syncs:</strong> Password fields, concealed clips from password managers (1Password, Bitwarden, KeePass, Android <code>EXTRA_IS_SENSITIVE</code>), and any apps you block in Preferences.</li>
+        <li><strong>Zero plaintext on servers:</strong> Encryption keys are negotiated directly between your paired devices via SPAKE2 and never leave your hardware. Turn Sync off and zero bytes leave your machine.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item">
+        <summary>Does cross-device sync require a monthly subscription?</summary>
+        <div class="faq-body"><p>No. Cross-Device E2EE Sync is included in <a href="../pro/">Pluks Pro</a> for a one-time <strong>$9</strong> unlock (with a 14-day free trial and 14-day refund window).</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Does clipboard sync work when my phone is on mobile data instead of Wi-Fi?</summary>
+        <div class="faq-body"><p>Yes. Pluks uses direct LAN delivery when both devices share a network and automatically falls back to its end-to-end encrypted XChaCha20-Poly1305 cloud relay when you're away from the same Wi-Fi.</p></div>
+      </details>
+
+      <aside class="article-cta">
+        <h2>Copy on your phone. Paste on Mac or Windows.</h2>
+        <p>Start your 14-day free trial of Cross-Device E2EE Sync—no account, no card required.</p>
+        <a class="btn-primary" href="../#cross-device">Get Desktop + Android APK</a>
+      </aside>
+
+      <section class="article-related" aria-label="Related guides">
+        <h2>Related guides &amp; comparisons</h2>
+        <ul>
+          <li><a href="clipboard-history.html">How to Check Copy &amp; Paste History on Mac &amp; Windows →</a></li>
+          <li><a href="paste-app-alternative.html">Paste App Alternative: Pluks vs. Paste ($9 One-Time) →</a></li>
+          <li><a href="maccy-alternative.html">Maccy Alternative: Pluks vs. Maccy (Mac &amp; Windows) →</a></li>
+          <li><a href="clipboard-history-privacy.html">Clipboard History Privacy: What to Check First →</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><span class="footer-brand">pluks</span><span class="footer-copy">© 2026 Parth Dixit · Made with ✦ and Rust</span><a class="footer-link" href="./">More articles</a><a class="footer-link" href="../pro/">Pro</a><a class="footer-link" href="../privacy.html">Privacy</a></footer>
+<script src="../analytics.js"></script></body>
+</html>

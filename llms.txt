@@ -1,0 +1,28 @@
+# Pluks
+
+> Select-to-copy utility and local-first clipboard history manager for macOS and Windows, with optional end-to-end encrypted Cross-Device Sync across Mac, Windows, and Android.
+
+Pluks automatically copies text the moment you select it—no Cmd+C or Ctrl+C required—and keeps a searchable local clipboard history (200 clips free forever; Cross-Device E2EE Sync via LAN or zero-knowledge XChaCha20-Poly1305 relay, unlimited history, permanent Saved clips, and Draft Recovery in Pluks Pro for a one-time $9 purchase). Built in Rust with Tauri, under 10 MB, local-first by default with automatic password-field skipping.
+
+## Core Pages
+- [Home](https://pluks.app/): Product overview, interactive demo, Cross-Device Sync + Android APK download, comparison table, and macOS/Windows downloads.
+- [Pluks Pro](https://pluks.app/pro/): One-time $9 license for Cross-Device E2EE Sync (Mac, Windows & Android), unlimited clipboard history, Saved clips, and Draft Recovery.
+- [Articles](https://pluks.app/articles/): Guides on select-to-copy, copy & paste history, privacy, and clipboard managers.
+- [Privacy Policy](https://pluks.app/privacy.html): Local-first data model, opt-in E2EE sync details, and opt-out anonymous telemetry.
+
+## Comparisons & Alternatives
+- [Best Free Clipboard Manager for Mac & Windows (2026)](https://pluks.app/articles/clipboard-manager-for-mac-and-windows.html)
+- [Paste App Alternative: Pluks vs. Paste (Free & $9 One-Time)](https://pluks.app/articles/paste-app-alternative.html)
+- [Maccy Alternative: Pluks vs. Maccy (Mac & Windows)](https://pluks.app/articles/maccy-alternative.html)
+- [Ditto & Win+V Alternative for Windows Clipboard History](https://pluks.app/articles/ditto-and-win-v-alternative.html)
+
+## Guides
+- [How to Check Copy & Paste History on Mac & Windows](https://pluks.app/articles/clipboard-history.html)
+- [How to View Clipboard History on Mac (Free & Local)](https://pluks.app/articles/how-to-view-clipboard-history-on-mac.html)
+- [Sync Clipboard Between Mac, Windows & Android (E2EE)](https://pluks.app/articles/sync-clipboard-mac-windows-android.html)
+- [How to Copy Without Ctrl+C or Cmd+C (Select-to-Copy)](https://pluks.app/articles/select-to-copy.html)
+- [How to Copy Text on Mac (With or Without ⌘C)](https://pluks.app/articles/copy-text-on-mac.html)
+- [How to Copy Text on Windows (With or Without Ctrl+C)](https://pluks.app/articles/copy-text-on-windows.html)
+- [Clipboard History Privacy: What to Check First](https://pluks.app/articles/clipboard-history-privacy.html)
+- [How to Use Pluks: Setup, Permissions & First Copy](https://pluks.app/articles/how-to-use-pluks.html)
+- [Move Screenshots and Recordings Between Apps](https://pluks.app/articles/screenshots-and-recordings.html)

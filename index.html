@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pluks — Select-to-Copy Clipboard Manager for Mac &amp; Windows</title>
+  <meta name="description" content="Auto-copy text the moment you select it — no Cmd+C or Ctrl+C needed. Free, under 10 MB, 100% local clipboard history for macOS and Windows.">
+  <link rel="canonical" href="https://pluks.app/">
+
+  <!-- Social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pluks">
+  <meta property="og:title" content="Pluks — Select-to-Copy Clipboard Manager for Mac &amp; Windows">
+  <meta property="og:description" content="Auto-copy text the moment you select it — no Cmd+C or Ctrl+C needed. Free, under 10 MB, 100% local clipboard history for macOS and Windows.">
+  <meta property="og:url" content="https://pluks.app/">
+  <meta property="og:image" content="https://pluks.app/og-card.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Select text. It's already copied. Free select-to-copy clipboard manager for macOS and Windows.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pluks — Select-to-Copy Clipboard Manager for Mac &amp; Windows">
+  <meta name="twitter:description" content="Auto-copy text the moment you select it — no Cmd+C or Ctrl+C needed. Free, under 10 MB, 100% local clipboard history for macOS and Windows.">
+  <meta name="twitter:image" content="https://pluks.app/og-card.png?v=3">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pluks.app/#organization",
+        "name": "Pluks",
+        "url": "https://pluks.app/",
+        "logo": "https://pluks.app/og-card.png?v=3"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pluks.app/#website",
+        "name": "Pluks",
+        "url": "https://pluks.app/",
+        "publisher": { "@id": "https://pluks.app/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://pluks.app/#software",
+        "name": "Pluks",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 11+, Windows 10, Windows 11, Android 8.0+",
+        "description": "Select-to-copy utility and local-first clipboard history manager for macOS and Windows, with optional end-to-end encrypted Cross-Device Sync across Mac, Windows, and Android. Automatically copies selected text without pressing Cmd+C or Ctrl+C, keeps 200 clips locally for free, and skips password fields.",
+        "url": "https://pluks.app/",
+        "downloadUrl": "https://github.com/darth-pixit/pluks-releases/releases/latest",
+        "screenshot": "https://pluks.app/og-card.png?v=3",
+        "featureList": [
+          "Automatic select-to-copy without Cmd+C or Ctrl+C",
+          "Searchable local-first clipboard history (200 clips free)",
+          "Screenshot and screen recording clipboard history",
+          "Optional end-to-end encrypted Cross-Device Sync (Mac, Windows, Android) in Pro",
+          "Skips secure password fields automatically"
+        ],
+        "publisher": { "@id": "https://pluks.app/#organization" },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pluks Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://pluks.app/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pluks Pro (one-time v1 license)",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "url": "https://pluks.app/pro/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://pluks.app/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Pluks ask for the macOS Accessibility permission?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "macOS does not let apps read selected text directly. When you finish a selection, Pluks sends a synthetic Cmd+C keystroke via Accessibility and detects the selection gesture via Input Monitoring. It skips secure password inputs, never records keystrokes, and keeps all clipboard history local on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Pluks bring Linux-style select-to-copy to macOS and Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Highlighting text with a mouse drag or double-click automatically copies it to the system clipboard on macOS 11+ and Windows 10/11, so you can paste anywhere without pressing Cmd+C or Ctrl+C first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my clipboard history ever leave my computer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not by default. Pluks is 100% local-first: copied text, screenshots, saved clips, and recovered drafts stay in a local database on your machine and are never included in analytics. If you opt in to Cross-Device Sync in Pluks Pro, paired devices sync using end-to-end XChaCha20-Poly1305 encryption while passwords never sync."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Pluks free, and what does Pluks Pro add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pluks core is free forever with select-to-copy and a searchable 200-clip local history. Pluks Pro is an optional one-time $9 purchase that unlocks end-to-end encrypted Cross-Device Sync (Mac, Windows, and Android APK), unlimited clipboard history, a permanent Saved clips tab, and Draft Recovery."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Sentry browser SDK (PostHog ingest is hand-rolled in analytics.js) -->
+  <script src="https://browser.sentry-cdn.com/7.119.0/bundle.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────────────────── -->
+<nav class="nav">
+  <a class="nav-brand" href="/" aria-label="Pluks home">pluks</a>
+  <div class="nav-links">
+    <a class="nav-ext" href="articles/">Articles</a>
+    <a class="nav-ext nav-pro" href="pro/">Pro</a>
+  </div>
+  <a class="nav-cta btn-download" data-dl-mac href="https://github.com/darth-pixit/pluks-releases/releases/latest">
+    <svg class="apple-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+    </svg>
+    Download for Mac
+  </a>
+</nav>
+
+<div class="demo-toast" id="demo-toast">
+  <span class="demo-toast-icon">✦</span>
+  <span id="demo-toast-text"></span>
+</div>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-label">Try it right now ↓</div>
+  <h1 class="hero-headline">
+    Select text.<br>It's already <em>copied</em>.
+  </h1>
+  <p class="hero-sub">
+    No Ctrl+C. No right-click. No nothing.<br>
+    Just select — Pluks does the rest.
+  </p>
+
+  <!-- Interactive demo -->
+  <div class="demo-card" id="demo-card">
+    <div class="demo-card-label">go on, select any text — anywhere on this page</div>
+    <p class="demo-text" id="demo-text">
+      The quick brown fox jumps over the lazy dog. Pluks makes copying effortless —
+      highlight any phrase here and watch what happens.
+    </p>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn-primary btn-download" id="dl-mac" data-dl-mac href="https://github.com/darth-pixit/pluks-releases/releases/latest">
+      <svg class="apple-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+      </svg>
+      Download free for Mac
+    </a>
+    <a class="btn-ghost" href="#cross-device" data-cta-location="hero">
+      Copy across devices →
+    </a>
+    <p class="hero-meta">macOS 11+ · Apple Silicon &amp; Intel · <a href="#download">Windows 10/11 (beta)</a> · <a href="#cross-device">Android APK</a></p>
+  </div>
+</section>
+
+<!-- ─── STATS ────────────────────────────────────────────────────────────── -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">&lt; 10 MB</div>
+      <div class="stat-label">app size (not Electron)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">keystrokes required</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100% local</div>
+      <div class="stat-label">nothing leaves your machine</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CROSS-DEVICE E2EE SYNC + ANDROID APK ──────────────────────────── -->
+<section class="cross-device" id="cross-device" aria-labelledby="cross-device-title">
+  <div class="cross-device-card">
+    <div class="cross-device-copy">
+      <span class="pill">Pluks Pro · 14-day free trial</span>
+      <h2 id="cross-device-title">Copy here. Paste over there.</h2>
+      <p>
+        Copy text, links, screenshots, or Saved clips on your phone and paste on Mac or Windows —
+        or hit <strong>Send</strong> on any clip to beam it over — instantly via direct LAN or our
+        zero-knowledge XChaCha20-Poly1305 cloud relay.
+      </p>
+      <ul class="cross-device-points">
+        <li>Text, images, screenshots &amp; Saved clips</li>
+        <li>End-to-end encrypted (XChaCha20)</li>
+        <li>Direct LAN + Cloud relay · QR or 6-word pairing</li>
+        <li>Passwords never sync · No account required</li>
+      </ul>
+      <div class="cross-device-actions">
+        <a
+          class="btn-primary"
+          id="dl-android-apk"
+          href="https://github.com/darth-pixit/pluks-releases/releases/download/android-latest/Pluks-android-latest.apk"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+            <line x1="10.5" y1="18" x2="13.5" y2="18" />
+          </svg>
+          Download Android APK
+        </a>
+        <div class="cross-device-meta">
+          <span>Direct APK · Android 8.0+ · SHA-256 auto-updates</span>
+          <a href="https://github.com/darth-pixit/pluks-releases/releases/tag/android-latest" target="_blank" rel="noopener">SHA-256 checksum &amp; release notes ↗</a>
+          · <a href="articles/sync-clipboard-mac-windows-android.html">How cross-device sync works →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cross-device-qr-card">
+      <div class="cross-device-qr-label">Scan to download on Android</div>
+      <div class="cross-device-qr-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Scan to download Pluks Android APK"><path fill="#FFFFFF" d="M0 0h45v45H0z"/><path stroke="#140E0A" d="M2 2.5h7m2 0h1m1 0h3m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m2 0h7M2 3.5h1m5 0h1m2 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h2m2 0h2m5 0h2m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m3 0h1m3 0h2m1 0h3m6 0h2m2 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m2 0h1m1 0h6m1 0h1m3 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h2m1 0h2m1 0h1m4 0h1m2 0h1m1 0h1m1 0h2m1 0h3m2 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m4 0h1m1 0h1m2 0h2m5 0h1m1 0h3M2 10.5h1m2 0h1m1 0h2m1 0h2m6 0h1m1 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1M4 11.5h1m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1m2 0h1m4 0h1m2 0h2m2 0h3m2 0h2m1 0h1M3 12.5h2m3 0h1m2 0h1m1 0h1m1 0h2m3 0h5m2 0h1m2 0h4m1 0h3m1 0h3M2 13.5h4m5 0h5m4 0h2m1 0h2m1 0h2m1 0h2m1 0h1m4 0h1m2 0h2M2 14.5h1m3 0h3m1 0h3m1 0h1m2 0h3m2 0h2m1 0h1m1 0h1m2 0h4m1 0h3m1 0h1m1 0h1M2 15.5h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m5 0h1m4 0h1m1 0h3m4 0h2M3 16.5h1m3 0h5m2 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m4 0h1m5 0h1M6 17.5h2m2 0h1m2 0h3m2 0h2m3 0h1m3 0h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1M4 18.5h5m5 0h3m2 0h2m2 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h1M3 19.5h2m1 0h2m1 0h6m3 0h1m6 0h1m1 0h2m1 0h2m4 0h2m4 0h1M8 20.5h1m1 0h1m1 0h1m3 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m4 0h1m1 0h2m1 0h2M2 21.5h1m2 0h3m2 0h1m4 0h2m2 0h2m1 0h5m1 0h1m2 0h7m1 0h1m2 0h1M2 22.5h1m3 0h1m1 0h2m2 0h4m1 0h4m2 0h1m1 0h1m1 0h4m2 0h1m1 0h3m2 0h1M3 23.5h2m2 0h1m1 0h1m2 0h3m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h4m3 0h2M2 24.5h4m2 0h2m1 0h1m1 0h2m2 0h2m2 0h2m1 0h1m5 0h1m1 0h2m1 0h3m2 0h2M2 25.5h1m1 0h3m3 0h1m1 0h1m4 0h1m2 0h2m1 0h1m2 0h5m1 0h2m1 0h2m3 0h1m1 0h1M2 26.5h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m2 0h4m3 0h2M2 27.5h4m1 0h1m2 0h3m1 0h1m1 0h2m1 0h6m1 0h1m5 0h2m1 0h1m3 0h1m1 0h1M2 28.5h1m3 0h1m1 0h4m1 0h1m2 0h2m2 0h1m2 0h3m4 0h2m2 0h1m1 0h1m4 0h2M2 29.5h1m2 0h3m3 0h1m3 0h2m1 0h3m2 0h1m2 0h4m1 0h2m1 0h1m3 0h1m2 0h1M2 30.5h1m1 0h1m1 0h3m1 0h2m3 0h1m2 0h2m1 0h5m3 0h1m1 0h1m2 0h2M3 31.5h2m1 0h2m1 0h3m1 0h4m2 0h1m3 0h1m1 0h2m4 0h2m2 0h2m2 0h1m2 0h1M2 32.5h1m2 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m2 0h1m3 0h5M5 33.5h2m2 0h2m1 0h1m1 0h1m4 0h2m2 0h1m1 0h2m1 0h2m1 0h5m3 0h1m2 0h1M2 34.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h4m1 0h1m2 0h10M10 35.5h2m2 0h3m3 0h1m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m2 0h2M2 36.5h7m3 0h1m1 0h1m2 0h3m1 0h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h4M2 37.5h1m5 0h1m1 0h1m4 0h1m2 0h2m1 0h1m1 0h2m2 0h3m2 0h1m1 0h1m3 0h1m1 0h2M2 38.5h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m3 0h2m1 0h3m2 0h2m2 0h5m3 0h1M2 39.5h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m2 0h1m4 0h1m3 0h2m1 0h1m1 0h2M2 40.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h2m2 0h1m1 0h2m1 0h1m2 0h2m1 0h2m3 0h5M2 41.5h1m5 0h1m2 0h1m2 0h3m3 0h5m2 0h2m2 0h1m2 0h1m1 0h2m3 0h1M2 42.5h7m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m4 0h1m2 0h1m2 0h2m2 0h1"/></svg>
+      </div>
+      <ol class="cross-device-steps">
+        <li><strong>1.</strong> Download &amp; install the APK</li>
+        <li><strong>2.</strong> Open the <strong>Sync</strong> tab in Pluks Desktop</li>
+        <li><strong>3.</strong> Scan QR or enter the 6-word code to pair</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─────────────────────────────────────────────────────── -->
+<section class="how" id="how">
+  <h2 class="section-title">How it works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🖱️</div>
+      <h3>Select</h3>
+      <p>Drag your cursor over any text, or double-click a word. Works in any app.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">✦</div>
+      <h3>Snagged</h3>
+      <p>Pluks instantly snags it to your clipboard — before you even lift your finger.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">📋</div>
+      <h3>Paste</h3>
+      <p>Long-press wherever you want to paste. Your selection is already there — no Cmd+V needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HISTORY ───────────────────────────────────────────────────────────── -->
+<section class="history-section" id="history">
+  <div class="history-content">
+    <div class="history-text">
+      <span class="pill">Clipboard history</span>
+      <h2>200 clips. Always within reach.</h2>
+      <p>
+        Every selection is saved to your local copy history — up to 200 entries free. Press
+        <kbd>Ctrl+Shift+V</kbd> (or <kbd>⌘⇧V</kbd> on Mac) to search clipboard history
+        instantly from any app. <a href="articles/clipboard-history.html">How copy history works →</a>
+      </p>
+    </div>
+    <div class="history-mockup">
+      <div class="mockup-panel">
+        <div class="mockup-header">
+          <span class="mockup-brand">pluks</span>
+          <span class="mockup-count">4 / 200</span>
+        </div>
+        <div class="mockup-search">
+          <div class="mockup-search-inner">search history…</div>
+        </div>
+        <ul class="mockup-list">
+          <li class="mockup-item active">
+            <span class="mockup-preview">The quick brown fox jumps over…</span>
+            <span class="mockup-meta">42 chars · just now</span>
+          </li>
+          <li class="mockup-item">
+            <span class="mockup-preview">meeting@company.com</span>
+            <span class="mockup-meta">19 chars · 2m ago</span>
+          </li>
+          <li class="mockup-item">
+            <span class="mockup-preview">npm install --save-dev typescript</span>
+            <span class="mockup-meta">33 chars · 5m ago</span>
+          </li>
+          <li class="mockup-item">
+            <span class="mockup-preview">Ctrl+Shift+V to open history</span>
+            <span class="mockup-meta">28 chars · 8m ago</span>
+          </li>
+        </ul>
+        <div class="mockup-footer">↩ copy · ⌫ delete · esc close</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─────────────────────────────────────────────────────────── -->
+<section class="features">
+  <h2 class="section-title">The clipboard, finally fixed.</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Zero friction</h3>
+      <p>One 10-second setup step. Then never think about it again. Select text → it's in your clipboard. <a href="#faq">Why the setup step? →</a></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🪶</div>
+      <h3>Featherweight</h3>
+      <p>Under 10 MB. Uses virtually no CPU or RAM. Built in Rust with Tauri — not Electron.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Local-first</h3>
+      <p>Your selections stay on your machine by default. Optional Cross-Device Sync (Pro) is off unless you pair devices and uses end-to-end encryption. We collect only anonymous, opt-out usage stats and crash reports — never the text you copy. <a href="privacy.html">How we use analytics →</a></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg class="apple-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" style="width:28px;height:28px;">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+      </div>
+      <h3>Native on Mac &amp; Windows</h3>
+      <p>One universal Mac binary for Apple Silicon and Intel, living in your menu bar. On Windows 10/11 (beta) it sits in the system tray — same select-to-copy, zero setup.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎛️</div>
+      <h3>Stays out of your way</h3>
+      <p>Lives in your system tray. Enable, disable, or quit from a right-click menu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPARISON ───────────────────────────────────────────────────────── -->
+<section class="compare" id="compare">
+  <h2 class="section-title">How Pluks stacks up</h2>
+  <p class="compare-sub">
+    The honest version — including the rows where the other tools win.
+    Facts checked December 2026; follow the links for each project's latest.
+  </p>
+
+  <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Clipboard tools comparison">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th scope="col" class="compare-factor" aria-label="Factor"></th>
+          <th scope="col" class="col-pluks">
+            <span class="compare-name">pluks</span>
+            <span class="compare-tag">select-to-copy</span>
+          </th>
+          <th scope="col">
+            <a href="https://maccy.app" target="_blank" rel="noopener">Maccy</a>
+            <span class="compare-tag">menu-bar manager</span>
+          </th>
+          <th scope="col">
+            <a href="https://pasteapp.io" target="_blank" rel="noopener">Paste</a>
+            <span class="compare-tag">Apple-ecosystem manager</span>
+          </th>
+          <th scope="col">
+            <a href="https://raycast.com" target="_blank" rel="noopener">Raycast</a>
+            <span class="compare-tag">launcher with clipboard</span>
+          </th>
+          <th scope="col">
+            <a href="https://copyq.net" target="_blank" rel="noopener">CopyQ</a>
+            <span class="compare-tag">power-user manager</span>
+          </th>
+          <th scope="col">
+            <a href="https://ditto-cp.sourceforge.io" target="_blank" rel="noopener">Ditto</a>
+            <span class="compare-tag">Windows manager</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Copies the moment you select — no Ctrl+C</th>
+          <td class="col-pluks"><span class="c-yes">✓</span><span class="c-note">its whole job</span></td>
+          <td><span class="c-no">✗</span><span class="c-note">copy first</span></td>
+          <td><span class="c-no">✗</span><span class="c-note">copy first</span></td>
+          <td><span class="c-no">✗</span><span class="c-note">copy first</span></td>
+          <td><span class="c-part">~</span><span class="c-note">Linux/X11 only</span></td>
+          <td><span class="c-no">✗</span><span class="c-note">copy first</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Searchable clipboard history</th>
+          <td class="col-pluks"><span class="c-yes">✓</span><span class="c-note">200 free · unlimited (Pro)</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">200 by default</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">unlimited</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">3 months on free plan<sup>1</sup></span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">unlimited</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">unlimited</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Price</th>
+          <td class="col-pluks"><span class="c-text">Free</span><span class="c-note">optional <a href="pro/">Pro</a>, one-time</span></td>
+          <td><span class="c-text">Free<sup>2</sup></span></td>
+          <td><span class="c-text">$29.99/yr or $89.99 lifetime</span></td>
+          <td><span class="c-text">Free core · Pro $8/mo<sup>1</sup></span></td>
+          <td><span class="c-text">Free</span></td>
+          <td><span class="c-text">Free</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Platforms</th>
+          <td class="col-pluks"><span class="c-text">macOS · Windows (beta) · Android</span></td>
+          <td><span class="c-text">macOS</span></td>
+          <td><span class="c-text">macOS · iPhone · iPad</span></td>
+          <td><span class="c-text">macOS · Windows · iOS</span></td>
+          <td><span class="c-text">Windows · macOS · Linux</span></td>
+          <td><span class="c-text">Windows</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Images &amp; files in history</th>
+          <td class="col-pluks"><span class="c-yes">✓</span><span class="c-note">images, screenshots, recordings</span></td>
+          <td><span class="c-yes">✓</span></td>
+          <td><span class="c-yes">✓</span></td>
+          <td><span class="c-yes">✓</span></td>
+          <td><span class="c-yes">✓</span></td>
+          <td><span class="c-yes">✓</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Pin &amp; organize clips</th>
+          <td class="col-pluks"><span class="c-yes">✓</span><span class="c-note">Saved tab (Pro)</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">pins</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">pinboards</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">pins</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">tabs &amp; tags</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">groups</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Sync between devices</th>
+          <td class="col-pluks"><a class="c-yes" href="#cross-device" style="text-decoration:none;">✓</a><span class="c-note">E2EE LAN + Cloud (Pro)</span></td>
+          <td><span class="c-no">✗</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">iCloud</span></td>
+          <td><span class="c-no">✗</span><span class="c-note">clips never sync<sup>3</sup></span></td>
+          <td><span class="c-no">✗</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">LAN only, encrypted</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Clips stay off the cloud</th>
+          <td class="col-pluks"><span class="c-yes">✓</span><span class="c-note">local by default · E2EE sync</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">always</span></td>
+          <td><span class="c-part">~</span><span class="c-note">private iCloud when syncing</span></td>
+          <td><span class="c-yes">✓</span></td>
+          <td><span class="c-yes">✓</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">peer-to-peer LAN</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Skips password fields</th>
+          <td class="col-pluks"><span class="c-yes">✓</span><span class="c-note">automatic</span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">automatic<sup>4</sup></span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">automatic<sup>4</sup></span></td>
+          <td><span class="c-yes">✓</span><span class="c-note">automatic<sup>4</sup></span></td>
+          <td><span class="c-part">~</span><span class="c-note">manual ignore rules</span></td>
+          <td><span class="c-part">~</span><span class="c-note">manual excludes</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ol class="compare-footnotes">
+    <li>Raycast's free plan keeps 3 months of clipboard history; longer retention needs Pro ($8/mo billed annually).</li>
+    <li>Maccy is free from GitHub or Homebrew; the optional $9.99 Mac App Store copy is identical and supports the developer.</li>
+    <li>Raycast deliberately excludes clipboard contents from its Pro cloud sync — settings sync, clips don't.</li>
+    <li>Via the concealed-clipboard conventions password managers set — <code>org.nspasteboard.ConcealedType</code> on macOS, <code>ExcludeClipboardContentFromMonitorProcessing</code> on Windows.</li>
+  </ol>
+
+  <p class="compare-disclaimer">
+    <a href="articles/clipboard-manager-for-mac-and-windows.html">Full 2026 comparison →</a>
+    · <a href="articles/paste-app-alternative.html">Pluks vs. Paste</a>
+    · <a href="articles/maccy-alternative.html">Pluks vs. Maccy</a>
+    · <a href="articles/ditto-and-win-v-alternative.html">Ditto &amp; Win+V alternative</a>
+    · All trademarks belong to their respective owners. Spotted something out of date?
+    <a href="mailto:parth.dixit@alumni.iitd.ac.in">Tell us</a> and we'll fix it.
+  </p>
+</section>
+
+<!-- ─── ARTICLES ──────────────────────────────────────────────────────────── -->
+<section class="articles-preview" aria-labelledby="articles-title">
+  <div class="articles-heading">
+    <div>
+      <p class="eyebrow">Learn</p>
+      <h2 class="section-title" id="articles-title">Better copying, fewer interruptions.</h2>
+    </div>
+    <a class="text-link" href="articles/">All articles →</a>
+  </div>
+  <div class="article-cards">
+    <article class="article-card">
+      <p class="article-kicker">GUIDE · 5 MIN READ</p>
+      <h3><a href="articles/clipboard-history.html">How to check copy and paste history on Mac and Windows</a></h3>
+      <p>View your copy history with Win+V or Pluks (⌘⇧V / Ctrl+Shift+V), and keep 200+ clips searchable locally.</p>
+      <a class="text-link" href="articles/clipboard-history.html">Read copy history guide →</a>
+    </article>
+    <article class="article-card">
+      <p class="article-kicker">COMPARISON · 6 MIN READ</p>
+      <h3><a href="articles/clipboard-manager-for-mac-and-windows.html">Best free clipboard manager for Mac and Windows (2026)</a></h3>
+      <p>An honest comparison of Pluks, Maccy, Paste, Raycast, CopyQ, and Ditto by price, privacy, and select-to-copy.</p>
+      <a class="text-link" href="articles/clipboard-manager-for-mac-and-windows.html">Read comparison →</a>
+    </article>
+    <article class="article-card">
+      <p class="article-kicker">GUIDE · 4 MIN READ</p>
+      <h3><a href="articles/select-to-copy.html">How to copy text without pressing Ctrl+C or Cmd+C</a></h3>
+      <p>What select-to-copy does, where it works natively, and how to enable it system-wide on Mac and Windows.</p>
+      <a class="text-link" href="articles/select-to-copy.html">Read guide →</a>
+    </article>
+    <article class="article-card">
+      <p class="article-kicker">MAC GUIDE · 5 MIN READ</p>
+      <h3><a href="articles/copy-text-on-mac.html">How to copy text on a Mac (with or without ⌘C)</a></h3>
+      <p>Every way to copy highlighted text on macOS—shortcuts, Live Text, automatic select-to-copy, and ⌘⇧V history.</p>
+      <a class="text-link" href="articles/copy-text-on-mac.html">Read Mac guide →</a>
+    </article>
+    <article class="article-card">
+      <p class="article-kicker">WINDOWS GUIDE · 5 MIN READ</p>
+      <h3><a href="articles/copy-text-on-windows.html">How to copy text on Windows (with or without Ctrl+C)</a></h3>
+      <p>Copy text on Windows 10/11 with Ctrl+C, Snipping Tool OCR, Win+V, or automatic select-to-copy.</p>
+      <a class="text-link" href="articles/copy-text-on-windows.html">Read Windows guide →</a>
+    </article>
+    <article class="article-card">
+      <p class="article-kicker">PRIVACY GUIDE · 4 MIN READ</p>
+      <h3><a href="articles/clipboard-history-privacy.html">Clipboard history privacy: what to check before you install</a></h3>
+      <p>Local-only storage, password-field protections, and five questions to ask any clipboard tool.</p>
+      <a class="text-link" href="articles/clipboard-history-privacy.html">Read privacy guide →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ─── DOWNLOAD ──────────────────────────────────────────────────────────── -->
+<!--
+  The Linux card + package-manager links (Homebrew/Choco/Snap) stay hidden
+  until the Linux build gets the same automated install/launch/capture
+  validation the Windows build now has (.github/workflows/windows-smoke.yml).
+  The dl-linux ID (analytics.js) and the latest-release asset matching in the
+  bottom <script> are ready to switch back on when it does.
+-->
+<section class="download" id="download">
+  <h2 class="section-title">Download Pluks</h2>
+  <p class="download-sub">Free and tiny. No account required.</p>
+  <div class="platform-cards">
+    <div class="platform-card" id="card-mac">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+      </div>
+      <h3>macOS</h3>
+      <p>macOS 11+. One universal app for Apple Silicon &amp; Intel.</p>
+      <a class="btn-download" id="dl-mac-card" data-dl-mac href="https://github.com/darth-pixit/pluks-releases/releases/latest">Download .dmg</a>
+    </div>
+    <div class="platform-card" id="card-win">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+        </svg>
+      </div>
+      <h3>Windows <span class="pill">Beta</span></h3>
+      <p>Windows 10/11, 64-bit. Install- and run-tested on every release, but
+         newer than the Mac app — the feedback button (bottom right) reaches
+         us directly.</p>
+      <a class="btn-download" id="dl-win" data-dl-win href="https://github.com/darth-pixit/pluks-releases/releases/latest">Download .msi</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRIVACY & TELEMETRY ──────────────────────────────────────────────── -->
+<section class="privacy-blurb" id="privacy-blurb">
+  <h2 class="section-title">Privacy &amp; telemetry</h2>
+  <p class="download-sub">
+    Pluks is local-first, but anonymous usage data and crash reports help us
+    fix bugs and prioritize what to build next. Here's exactly what we do.
+  </p>
+  <ul class="privacy-bullets">
+    <li><strong>Passwords stay out of history.</strong> On macOS the app checks Accessibility before every capture — if focus is inside a secure text input (login, unlock prompt, password manager), Pluks never simulates a copy. On both macOS and Windows, anything a password manager marks with the standard concealed-clipboard flags is never read or stored. (Windows secure-field detection is in the works — until then, the concealed-clipboard convention is the Windows safeguard.)</li>
+    <li><strong>What we send:</strong> anonymous event counts (panel opens, history clicks, smart-paste use), error and crash stack traces, app/OS version, locale.</li>
+    <li><strong>What we never send to analytics:</strong> the text you copy, the websites you visit, your name or email, anything that could identify you. If you explicitly submit a download or early-access form, that email goes only to our private request sheet.</li>
+    <li><strong>How to turn it off:</strong> desktop app → ⚙ Preferences → "Send anonymous usage stats". Website → respects Do Not Track.</li>
+  </ul>
+  <p class="ext-note"><a href="privacy.html">Read the full privacy policy →</a></p>
+</section>
+
+<!-- ─── FAQ ──────────────────────────────────────────────────────────────── -->
+<section class="faq" id="faq">
+  <h2 class="section-title">FAQ</h2>
+  <details class="faq-item" id="faq-permission">
+    <summary>Why does Pluks ask for the macOS Accessibility permission?</summary>
+    <div class="faq-body">
+      <p>
+        macOS doesn't let apps read "whatever text is currently selected" directly.
+        So Pluks does what you would do: the moment you finish a selection, it presses
+        <kbd>⌘</kbd>+<kbd>C</kbd> for you. Sending that synthetic keystroke is exactly
+        what the Accessibility permission gates, and noticing your selection gesture
+        (the mouse drag or double-click) is what Input Monitoring gates. Granting them
+        is the one-time, ~10-second setup step.
+      </p>
+      <p>Here's everything the code does with that access:</p>
+      <ul>
+        <li>Listens for selection gestures — drags and double-clicks — so it knows when you've selected something.</li>
+        <li>Sends a synthetic <kbd>⌘</kbd>+<kbd>C</kbd> to the app you're in, so that app copies your selection.</li>
+        <li>Checks the focused field first and skips password inputs (secure text fields) entirely.</li>
+        <li>Only if you turn on <a href="pro/">Draft Recovery</a> (Pro, off by default): notices
+        <em>that</em> you're typing — never which keys — and, once you pause, reads the text box
+        you're in so a copy can be saved on your computer.</li>
+      </ul>
+      <p>
+        It never reads your screen and never records your keystrokes. Your clipboard history —
+        and, if you turn it on, your saved drafts — stays in a local database on your computer
+        and is never uploaded. Drafts skip password fields and apps you block, and delete
+        themselves after 30 days by default.
+      </p>
+      <p>
+        On Windows there's no equivalent permission step — global input listening and
+        clipboard access work out of the box, so Pluks runs the moment it's installed.
+      </p>
+    </div>
+  </details>
+  <details class="faq-item" id="faq-select-to-copy">
+    <summary>Does Pluks bring Linux-style select-to-copy to macOS and Windows?</summary>
+    <div class="faq-body">
+      <p>
+        Yes. Highlighting text with a mouse drag or double-click automatically copies it to your
+        system clipboard on macOS 11+ and Windows 10/11, so you can paste anywhere without pressing
+        <kbd>⌘</kbd>+<kbd>C</kbd> or <kbd>Ctrl</kbd>+<kbd>C</kbd> first. See our
+        <a href="articles/copy-text-on-mac.html">Mac auto-copy guide</a> and
+        <a href="articles/copy-text-on-windows.html">Windows select-to-copy guide</a>.
+      </p>
+    </div>
+  </details>
+  <details class="faq-item" id="faq-local-privacy">
+    <summary>Does my clipboard history ever leave my computer?</summary>
+    <div class="faq-body">
+      <p>
+        Not by default. Pluks is 100% local-first: copied text, screenshots, saved clips, and
+        recovered drafts stay in a local database on your machine and are never included in
+        analytics. If you opt in to <a href="#cross-device">Cross-Device Sync</a> in Pluks Pro,
+        paired devices sync using end-to-end XChaCha20-Poly1305 encryption while passwords never
+        sync. Read more in our <a href="articles/clipboard-history-privacy.html">clipboard privacy guide</a>
+        and <a href="privacy.html">privacy policy</a>.
+      </p>
+    </div>
+  </details>
+  <details class="faq-item" id="faq-free-vs-pro">
+    <summary>Is Pluks free, and what does Pluks Pro add?</summary>
+    <div class="faq-body">
+      <p>
+        Pluks core is free forever with automatic select-to-copy and a searchable 200-clip local
+        history. <a href="pro/">Pluks Pro</a> is an optional one-time $9 purchase that unlocks
+        end-to-end encrypted <strong>Cross-Device Sync</strong> (Mac, Windows &amp; Android APK),
+        unlimited clipboard history, a permanent <strong>Saved</strong> clips tab, and
+        <strong>Draft Recovery</strong>.
+      </p>
+    </div>
+  </details>
+</section>
+
+<!-- ─── DOWNLOAD MODAL ────────────────────────────────────────────────────── -->
+<div class="modal-backdrop" id="dl-modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+    <button class="modal-close" id="dl-modal-close" aria-label="Close">×</button>
+    <div class="modal-icon">✦</div>
+    <h3 id="dl-modal-title">One quick thing before you pluk</h3>
+    <p class="modal-sub">We'll send your download link and the occasional release note. No spam, unsubscribe anytime.</p>
+    <form id="dl-form" class="modal-form" novalidate>
+      <label class="modal-field">
+        <span>Email</span>
+        <input type="email" id="dl-email" required placeholder="you@example.com" autocomplete="email">
+      </label>
+      <label class="modal-field">
+        <span>What best describes you?</span>
+        <select id="dl-persona" required>
+          <option value="" disabled selected>Pick your persona…</option>
+          <option value="engineer">Engineer / Developer</option>
+          <option value="designer">Designer</option>
+          <option value="pm">Product / Project Manager</option>
+          <option value="researcher">Researcher / Analyst</option>
+          <option value="writer">Writer / Editor</option>
+          <option value="marketing">Marketing / Sales</option>
+          <option value="support">Customer Support</option>
+          <option value="student">Student</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <button type="submit" class="btn-primary modal-submit">Start download</button>
+      <p class="modal-error" id="dl-error" hidden></p>
+    </form>
+  </div>
+</div>
+
+<!-- ─── FEEDBACK WIDGET ───────────────────────────────────────────────────── -->
+<div class="feedback-widget">
+  <button class="feedback-fab" id="feedback-fab" type="button"
+          aria-expanded="false" aria-controls="feedback-panel">
+    <span class="feedback-fab-icon" aria-hidden="true">✦</span>
+    <span class="feedback-fab-label">Feedback</span>
+  </button>
+  <div class="feedback-panel" id="feedback-panel" role="dialog"
+       aria-labelledby="feedback-title" hidden>
+    <button class="feedback-close" id="feedback-close" type="button" aria-label="Close">×</button>
+    <div class="feedback-icon" aria-hidden="true">✦</div>
+    <h3 id="feedback-title">Got feedback or a bug?</h3>
+    <p class="feedback-sub">Tell us what's working, what's broken, or what you'd love to see. We read every message.</p>
+    <form id="feedback-form" class="feedback-form" novalidate>
+      <label class="feedback-field">
+        <span>Your email <em>(optional, so we can reply)</em></span>
+        <input type="email" id="feedback-email" placeholder="you@example.com" autocomplete="email">
+      </label>
+      <label class="feedback-field">
+        <span>Message</span>
+        <textarea id="feedback-message" rows="4" required
+                  placeholder="What's on your mind?"></textarea>
+      </label>
+      <button type="submit" class="btn-primary feedback-submit">Send feedback</button>
+      <p class="feedback-error" id="feedback-error" hidden></p>
+      <p class="feedback-foot">Prefer email? Write to
+        <a href="mailto:parth.dixit@alumni.iitd.ac.in">parth.dixit@alumni.iitd.ac.in</a>.</p>
+    </form>
+    <div class="feedback-success" id="feedback-success" hidden>
+      <div class="feedback-success-icon" aria-hidden="true">✓</div>
+      <p>Thanks! Your email app should open with the message ready to send. If it
+         didn't, reach us at
+         <a href="mailto:parth.dixit@alumni.iitd.ac.in">parth.dixit@alumni.iitd.ac.in</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <span class="footer-brand">pluks</span>
+  <span class="footer-copy">© 2026 Parth Dixit · Made with ✦ and Rust</span>
+  <a class="footer-link" href="articles/">Articles</a>
+  <a class="footer-link" href="pro/">Pro</a>
+  <a class="footer-link" href="privacy.html">Privacy</a>
+  <a class="footer-link" href="terms.html">Terms</a>
+  <a class="footer-link" href="refund.html">Refunds</a>
+  <a class="footer-link" href="mailto:parth.dixit@alumni.iitd.ac.in">Contact</a>
+</footer>
+
+<script src="demo.js"></script>
+<script src="analytics.js"></script>
+<script src="feedback.js"></script>
+<script>
+// Returns true only when we can positively identify an Intel Mac. Anything
+// else — Apple Silicon, or undetectable — returns false so we default to the
+// Apple Silicon build. We avoid navigator.userAgent entirely because it always
+// says "Intel" on macOS regardless of the actual CPU.
+function isIntelMac() {
+  try {
+    // WebGL renderer is the most reliable cross-browser signal (Safari +
+    // Chrome): Apple Silicon GPUs report "Apple ..." while Intel Macs report
+    // an Intel/AMD/Radeon GPU.
+    var canvas = document.createElement('canvas');
+    var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (gl) {
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      var renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+      if (/apple/i.test(renderer)) return false;            // Apple GPU => Apple Silicon
+      if (/intel|amd|radeon|nvidia/i.test(renderer)) return true; // discrete/Intel GPU => Intel Mac
+    }
+  } catch (_) { /* ignore */ }
+
+  return false; // Inconclusive: default to Apple Silicon.
+}
+
+// Auto-resolve download links from the latest GitHub release so the website
+// never goes stale when a new version ships. Targets [data-dl-*] elements so
+// the same selector covers every CTA on the page (nav, hero, and the hidden
+// per-platform cards when they're re-enabled).
+fetch('https://api.github.com/repos/darth-pixit/pluks-releases/releases/latest')
+  .then(r => r.json())
+  .then(release => {
+    const assets = release.assets || [];
+    // Releases ship a single universal2 DMG that runs natively on both Apple
+    // Silicon and Intel, so prefer it and skip CPU detection entirely.
+    //
+    // The arch-aware fallback below only matters for older releases that still
+    // shipped separate _aarch64/_x64 DMGs. We CANNOT use navigator.userAgent
+    // there: every Mac browser — including Apple Silicon — reports "Intel Mac
+    // OS X" for web-compat reasons, so UA sniffing hands an Intel binary to
+    // everyone and Apple Silicon users get the "install Rosetta" prompt.
+    // isIntelMac() detects the real arch and we default to Apple Silicon (the
+    // overwhelmingly common Mac today) whenever detection is inconclusive.
+    const macAsset =
+      assets.find(a => /universal/i.test(a.name) && a.name.endsWith('.dmg')) ||
+      (isIntelMac() ? assets.find(a => a.name.endsWith('_x64.dmg')) : null) ||
+      assets.find(a => a.name.endsWith('_aarch64.dmg')) ||
+      assets.find(a => a.name.includes('.dmg'));
+    const winAsset   = assets.find(a => a.name.endsWith('_x64_en-US.msi') || a.name.endsWith('.msi'));
+    const linuxAsset = assets.find(a => a.name.endsWith('_amd64.AppImage'));
+    function setHrefs(selector, asset) {
+      if (!asset) return;
+      document.querySelectorAll(selector).forEach(el => { el.href = asset.browser_download_url; });
+    }
+    setHrefs('[data-dl-mac]',   macAsset);
+    setHrefs('[data-dl-win]',   winAsset);
+    setHrefs('[data-dl-linux]', linuxAsset);
+    // Show version badge if element exists
+    const badge = document.getElementById('version-badge');
+    if (badge && release.tag_name) badge.textContent = release.tag_name;
+  })
+  .catch(() => { /* fallback hrefs already point to /releases/latest */ });
+</script>
+</body>
+</html>
