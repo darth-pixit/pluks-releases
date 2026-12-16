@@ -1,0 +1,7 @@
+{
+  "tag_name": "v0.13.1",
+  "mac_dmg": "https://github.com/darth-pixit/pluks-releases/releases/download/v0.13.1/Pluks_0.13.1_universal.dmg",
+  "win_msi": "https://github.com/darth-pixit/pluks-releases/releases/download/v0.13.1/Pluks_0.13.1_x64_en-US.msi",
+  "linux_appimage": "https://github.com/darth-pixit/pluks-releases/releases/download/v0.13.1/Pluks_0.13.1_amd64.AppImage",
+  "android_apk": "https://github.com/darth-pixit/pluks-releases/releases/download/android-latest/Pluks-android-latest.apk"
+}
